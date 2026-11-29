@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5efe2">
-  <meta name="description" content="Invitación a los quince años de Ashley Sofía. Sábado 30 de enero de 2027, 7:00 p. m., en Costa Rica Eventos.">
+  <meta name="description"
+    content="Invitación a los quince años de Ashley Sofía. Sábado 30 de enero de 2027, 7:00 p. m., en Costa Rica Eventos.">
   <title>Los XV de Ashley Sofía</title>
   <style>
     :root {
@@ -16,9 +18,14 @@
       --serif: Georgia, "Times New Roman", serif;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html { min-width: 320px; background: var(--paper); }
+    html {
+      min-width: 320px;
+      background: var(--paper);
+    }
 
     body {
       margin: 0;
@@ -143,12 +150,29 @@
       transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
     }
 
-    .music-control[hidden] { display: none; }
-    .music-control:focus-visible { outline: 3px solid #173b70; outline-offset: 3px; }
-    .music-control:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(33, 52, 70, .24), inset 0 0 0 2px rgba(255, 255, 255, .72); }
-    .music-control.is-playing { color: #fffaf0; background: radial-gradient(circle at 35% 25%, #6f97bd, #244d7c 78%); }
+    .music-control[hidden] {
+      display: none;
+    }
 
-    .music-choice[hidden] { display: none; }
+    .music-control:focus-visible {
+      outline: 3px solid #173b70;
+      outline-offset: 3px;
+    }
+
+    .music-control:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 18px rgba(33, 52, 70, .24), inset 0 0 0 2px rgba(255, 255, 255, .72);
+    }
+
+    .music-control.is-playing {
+      color: #fffaf0;
+      background: radial-gradient(circle at 35% 25%, #6f97bd, #244d7c 78%);
+    }
+
+    .music-choice[hidden] {
+      display: none;
+    }
+
     .music-choice {
       position: fixed;
       z-index: 20;
@@ -220,17 +244,38 @@
       border-color: #244d7c;
     }
 
-    .music-choice__button:hover { filter: brightness(1.04); transform: translateY(-1px); }
-    .music-choice__button:focus-visible { outline: 3px solid #173b70; outline-offset: 3px; }
-    .music-choice__status { min-height: 1em; margin: .7rem 0 0; color: #765d4a; font-size: .82rem; }
+    .music-choice__button:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .music-choice__button:focus-visible {
+      outline: 3px solid #173b70;
+      outline-offset: 3px;
+    }
+
+    .music-choice__status {
+      min-height: 1em;
+      margin: .7rem 0 0;
+      color: #765d4a;
+      font-size: .82rem;
+    }
 
     @media (max-width: 380px) {
-      .music-choice__actions { grid-template-columns: 1fr; }
+      .music-choice__actions {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (min-width: 720px) {
-      body { padding: 2rem 1.25rem 3rem; }
-      .invitation { border-radius: 8px; overflow: hidden; }
+      body {
+        padding: 2rem 1.25rem 3rem;
+      }
+
+      .invitation {
+        border-radius: 8px;
+        overflow: hidden;
+      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -243,9 +288,17 @@
         transition: background-color .35s ease, border-color .35s ease;
       }
 
-      .countdown__unit:nth-child(2) { animation-delay: .07s; }
-      .countdown__unit:nth-child(3) { animation-delay: .14s; }
-      .countdown__unit:nth-child(4) { animation-delay: .21s; }
+      .countdown__unit:nth-child(2) {
+        animation-delay: .07s;
+      }
+
+      .countdown__unit:nth-child(3) {
+        animation-delay: .14s;
+      }
+
+      .countdown__unit:nth-child(4) {
+        animation-delay: .21s;
+      }
 
       .countdown__value.is-ticking {
         animation: number-tick .32s cubic-bezier(.2, .75, .3, 1) both;
@@ -253,66 +306,98 @@
       }
 
       @keyframes appear {
-        from { opacity: .55; transform: translateY(5px); }
-        to { opacity: 1; transform: translateY(0); }
+        from {
+          opacity: .55;
+          transform: translateY(5px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
       @keyframes paper-glow {
-        0%, 100% { box-shadow: 0 3px 12px rgba(33, 52, 70, .13), inset 0 0 0 2px rgba(249, 246, 237, .8); }
-        50% { box-shadow: 0 5px 18px rgba(40, 76, 113, .21), inset 0 0 0 2px rgba(249, 246, 237, .88); }
+
+        0%,
+        100% {
+          box-shadow: 0 3px 12px rgba(33, 52, 70, .13), inset 0 0 0 2px rgba(249, 246, 237, .8);
+        }
+
+        50% {
+          box-shadow: 0 5px 18px rgba(40, 76, 113, .21), inset 0 0 0 2px rgba(249, 246, 237, .88);
+        }
       }
 
       @keyframes panel-float {
-        0%, 100% { transform: translate(-50%, 0); }
-        50% { transform: translate(-50%, -2px); }
+
+        0%,
+        100% {
+          transform: translate(-50%, 0);
+        }
+
+        50% {
+          transform: translate(-50%, -2px);
+        }
       }
 
       @keyframes number-tick {
-        0% { opacity: .48; transform: translateY(4px) rotateX(-14deg) scale(.96); }
-        100% { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+        0% {
+          opacity: .48;
+          transform: translateY(4px) rotateX(-14deg) scale(.96);
+        }
+
+        100% {
+          opacity: 1;
+          transform: translateY(0) rotateX(0) scale(1);
+        }
       }
     }
   </style>
 </head>
+
 <body>
   <main>
     <section class="invitation" aria-label="Invitación a los quince años de Ashley Sofía">
-      <img
-        class="invitation__art"
-        src="invitacion-ashley-poster.png"
+      <img class="invitation__art" src="invitacion-ashley-poster.png"
         alt="Invitación de Ashley Sofía a sus quince años. Sábado 30 de enero de 2027 a las 7:00 p. m. en Costa Rica Eventos. Vestuario formal o casual; se reserva el color azul para la quinceañera. Regalo: lluvia de sobres."
-        width="1080"
-        height="8036">
-      <a
-        class="invitation__rsvp"
+        width="1080" height="8036">
+      <a class="invitation__rsvp"
         href="https://wa.me/573235438449?text=Hola%20Ashley%2C%20soy%20_________%2C%20confirmo%20mi%20asistencia%20a%20tus%2015%20a%C3%B1os.%20%C2%A1Qu%C3%A9%20lindo%20poder%20celebrar%20este%20momento%20tan%20especial%20contigo%21"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Confirmar asistencia por WhatsApp a Ashley">
+        target="_blank" rel="noopener noreferrer" aria-label="Confirmar asistencia por WhatsApp a Ashley">
         <span hidden>Confirmar asistencia</span>
       </a>
       <section class="countdown" aria-labelledby="countdown-title">
         <p class="countdown__eyebrow" id="countdown-title">Faltan para mis XV</p>
         <div class="countdown__grid" role="timer" aria-live="off" aria-label="Tiempo restante para la celebración">
-          <div class="countdown__unit"><span class="countdown__value" id="days">—</span><span class="countdown__label">días</span></div>
-          <div class="countdown__unit"><span class="countdown__value" id="hours">—</span><span class="countdown__label">horas</span></div>
-          <div class="countdown__unit"><span class="countdown__value" id="minutes">—</span><span class="countdown__label">minutos</span></div>
-          <div class="countdown__unit"><span class="countdown__value" id="seconds">—</span><span class="countdown__label">segundos</span></div>
+          <div class="countdown__unit"><span class="countdown__value" id="days">—</span><span
+              class="countdown__label">días</span></div>
+          <div class="countdown__unit"><span class="countdown__value" id="hours">—</span><span
+              class="countdown__label">horas</span></div>
+          <div class="countdown__unit"><span class="countdown__value" id="minutes">—</span><span
+              class="countdown__label">minutos</span></div>
+          <div class="countdown__unit"><span class="countdown__value" id="seconds">—</span><span
+              class="countdown__label">segundos</span></div>
         </div>
         <p class="countdown__message" id="countdown-message">¡Qué emoción celebrar juntos!</p>
       </section>
     </section>
   </main>
 
-  <audio id="background-music" autoplay loop preload="auto" src="./Amor%20Eterno%20-%20Rocio%20Durcal%20%28%20INSTRUMENTAL%20KARAOKE%20%29.mp3"></audio>
-  <button class="music-control" id="music-control" type="button" aria-label="Activar música" aria-pressed="false" title="Activar música">♫</button>
-  <div class="music-choice" id="music-choice" role="dialog" aria-modal="true" aria-labelledby="music-choice-title" hidden>
+  <audio id="background-music" autoplay loop preload="auto"
+    src="./Amor%20Eterno%20-%20Rocio%20Durcal%20%28%20INSTRUMENTAL%20KARAOKE%20%29.mp3"></audio>
+  <button class="music-control" id="music-control" type="button" aria-label="Activar música" aria-pressed="false"
+    title="Activar música">♫</button>
+  <div class="music-choice" id="music-choice" role="dialog" aria-modal="true" aria-labelledby="music-choice-title"
+    hidden>
     <section class="music-choice__card">
       <span class="music-choice__ornament" aria-hidden="true">✦ ❧ ✦</span>
-      <h2 class="music-choice__title" id="music-choice-title">¿Te gustaría escuchar música?</h2>
-      <p class="music-choice__copy">Acompaña esta invitación con una melodía especial para celebrar los XV de Ashley.</p>
+      <h2 class="music-choice__title" id="music-choice-title">¡Bienvenido a mis 15!</h2>
+      <p class="music-choice__copy">Acompaña esta invitación con una melodía especial para celebrar los XV de Ashley.
+      </p>
       <div class="music-choice__actions">
-        <button class="music-choice__button music-choice__button--yes" id="music-choice-yes" type="button">Sí, poner música</button>
+        <button class="music-choice__button music-choice__button--yes" id="music-choice-yes" type="button">Sí, poner
+          música</button>
         <button class="music-choice__button" id="music-choice-no" type="button">Prefiero sin música</button>
       </div>
       <p class="music-choice__status" id="music-choice-status" role="status" aria-live="polite"></p>
@@ -436,4 +521,5 @@
     })();
   </script>
 </body>
+
 </html>
