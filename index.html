@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe2">
+  <meta name="description" content="Invitación a los quince años de Ashley Sofía. Sábado 30 de enero de 2027, 7:00 p. m., en Costa Rica Eventos.">
+  <title>Los XV de Ashley Sofía</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #173b70;
+      --blue: #4778ae;
+      --paper: #f5efe2;
+      --soft-blue: #e5edf3;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-width: 320px; background: var(--paper); }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      background:
+        radial-gradient(ellipse at 8% 30%, rgba(151, 184, 206, .18), transparent 29rem),
+        radial-gradient(ellipse at 94% 72%, rgba(151, 184, 206, .16), transparent 26rem),
+        var(--paper);
+    }
+
+    .invitation {
+      position: relative;
+      width: min(100%, 620px);
+      margin-inline: auto;
+      line-height: 0;
+      box-shadow: 0 14px 50px rgba(62, 70, 76, .11);
+      background: var(--paper);
+    }
+
+    .invitation__art {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* The original artwork contains the RSVP button; this transparent link
+       makes that printed button work without changing its appearance. */
+    .invitation__rsvp {
+      position: absolute;
+      z-index: 1;
+      left: 10%;
+      top: 87.5%;
+      width: 39%;
+      height: 5.2%;
+      border-radius: 1rem;
+      line-height: 1.4;
+    }
+
+    .invitation__rsvp:focus-visible {
+      outline: 3px solid #173b70;
+      outline-offset: 3px;
+      background: rgba(255, 255, 255, .12);
+    }
+
+    .countdown {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      bottom: 1.2%;
+      transform: translateX(-50%);
+      width: 84%;
+      max-width: 520px;
+      padding: clamp(.45rem, 2vw, .8rem) clamp(.55rem, 3vw, 1rem);
+      text-align: center;
+      line-height: 1.15;
+      background: rgba(249, 246, 237, .94);
+      border: 1px solid rgba(64, 105, 153, .78);
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgba(33, 52, 70, .13), inset 0 0 0 2px rgba(249, 246, 237, .8);
+    }
+
+    .countdown__eyebrow {
+      margin: 0 0 .4rem;
+      color: #244d7c;
+      font-size: clamp(.72rem, 3vw, .9rem);
+      font-style: italic;
+    }
+
+    .countdown__grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(.2rem, 1.5vw, .5rem);
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .countdown__unit {
+      padding: .28rem .12rem;
+      border: 1px solid rgba(71, 120, 174, .34);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .42);
+    }
+
+    .countdown__value {
+      display: block;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.05rem, 4.8vw, 1.45rem);
+      line-height: 1;
+    }
+
+    .countdown__label {
+      display: block;
+      margin-top: .18rem;
+      color: #526273;
+      font-family: Arial, sans-serif;
+      font-size: clamp(.57rem, 2.3vw, .7rem);
+    }
+
+    .countdown__message {
+      margin: .35rem 0 0;
+      color: #4f5962;
+      font-size: clamp(.62rem, 2.5vw, .78rem);
+    }
+
+    .music-control {
+      position: fixed;
+      z-index: 5;
+      right: .85rem;
+      bottom: .85rem;
+      padding: .65rem .9rem;
+      color: #173b70;
+      font: 600 .85rem Arial, sans-serif;
+      background: rgba(249, 246, 237, .96);
+      border: 1px solid rgba(64, 105, 153, .72);
+      border-radius: 999px;
+      box-shadow: 0 3px 12px rgba(33, 52, 70, .16);
+      cursor: pointer;
+    }
+
+    .music-control[hidden] { display: none; }
+    .music-control:focus-visible { outline: 3px solid #173b70; outline-offset: 3px; }
+
+    @media (min-width: 720px) {
+      body { padding: 2rem 1.25rem 3rem; }
+      .invitation { border-radius: 8px; overflow: hidden; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .countdown {
+        animation: paper-glow 5s ease-in-out infinite, panel-float 5s ease-in-out infinite;
+      }
+
+      .countdown__unit {
+        animation: appear .65s both;
+        transition: background-color .35s ease, border-color .35s ease;
+      }
+
+      .countdown__unit:nth-child(2) { animation-delay: .07s; }
+      .countdown__unit:nth-child(3) { animation-delay: .14s; }
+      .countdown__unit:nth-child(4) { animation-delay: .21s; }
+
+      .countdown__value.is-ticking {
+        animation: number-tick .32s cubic-bezier(.2, .75, .3, 1) both;
+        transform-origin: center bottom;
+      }
+
+      @keyframes appear {
+        from { opacity: .55; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes paper-glow {
+        0%, 100% { box-shadow: 0 3px 12px rgba(33, 52, 70, .13), inset 0 0 0 2px rgba(249, 246, 237, .8); }
+        50% { box-shadow: 0 5px 18px rgba(40, 76, 113, .21), inset 0 0 0 2px rgba(249, 246, 237, .88); }
+      }
+
+      @keyframes panel-float {
+        0%, 100% { transform: translate(-50%, 0); }
+        50% { transform: translate(-50%, -2px); }
+      }
+
+      @keyframes number-tick {
+        0% { opacity: .48; transform: translateY(4px) rotateX(-14deg) scale(.96); }
+        100% { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="invitation" aria-label="Invitación a los quince años de Ashley Sofía">
+      <img
+        class="invitation__art"
+        src="invitacion-ashley-poster.png"
+        alt="Invitación de Ashley Sofía a sus quince años. Sábado 30 de enero de 2027 a las 7:00 p. m. en Costa Rica Eventos. Vestuario formal o casual; se reserva el color azul para la quinceañera. Regalo: lluvia de sobres."
+        width="1080"
+        height="8036">
+      <a
+        class="invitation__rsvp"
+        href="https://wa.me/573235438449?text=Hola%20Ashley%2C%20soy%20_________%2C%20confirmo%20mi%20asistencia%20a%20tus%2015%20a%C3%B1os.%20%C2%A1Qu%C3%A9%20lindo%20poder%20celebrar%20este%20momento%20tan%20especial%20contigo%21"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Confirmar asistencia por WhatsApp a Ashley">
+        <span hidden>Confirmar asistencia</span>
+      </a>
+      <section class="countdown" aria-labelledby="countdown-title">
+        <p class="countdown__eyebrow" id="countdown-title">Faltan para mis XV</p>
+        <div class="countdown__grid" role="timer" aria-live="off" aria-label="Tiempo restante para la celebración">
+          <div class="countdown__unit"><span class="countdown__value" id="days">—</span><span class="countdown__label">días</span></div>
+          <div class="countdown__unit"><span class="countdown__value" id="hours">—</span><span class="countdown__label">horas</span></div>
+          <div class="countdown__unit"><span class="countdown__value" id="minutes">—</span><span class="countdown__label">minutos</span></div>
+          <div class="countdown__unit"><span class="countdown__value" id="seconds">—</span><span class="countdown__label">segundos</span></div>
+        </div>
+        <p class="countdown__message" id="countdown-message">¡Qué emoción celebrar juntos!</p>
+      </section>
+    </section>
+  </main>
+
+  <audio id="background-music" loop preload="auto" src="Amor Eterno - Rocio Durcal ( INSTRUMENTAL KARAOKE ).mp3"></audio>
+  <button class="music-control" id="music-control" type="button" aria-label="Activar música de fondo" hidden>♫ Activar música</button>
+
+  <script>
+    (() => {
+      const music = document.getElementById('background-music');
+      const musicControl = document.getElementById('music-control');
+      music.volume = 0.35;
+
+      function startMusic() {
+        try { music.currentTime = 4; } catch { /* Wait for the media metadata. */ }
+        const playback = music.play();
+        if (playback) {
+          playback.then(() => { musicControl.hidden = true; }).catch(() => {
+            musicControl.hidden = false;
+          });
+        }
+      }
+
+      music.addEventListener('loadedmetadata', () => {
+        if (music.currentTime < 4 && music.duration > 4) music.currentTime = 4;
+      }, { once: true });
+      startMusic();
+      musicControl.addEventListener('click', startMusic);
+
+      // Colombia uses UTC-5; the invitation time is 7:00 p. m. local time.
+      const eventDate = new Date('2027-01-30T19:00:00-05:00').getTime();
+      const fields = {
+        days: document.getElementById('days'),
+        hours: document.getElementById('hours'),
+        minutes: document.getElementById('minutes'),
+        seconds: document.getElementById('seconds')
+      };
+      const message = document.getElementById('countdown-message');
+
+      function setValue(field, value) {
+        const nextValue = String(value);
+        if (field.textContent === nextValue) return;
+        field.textContent = nextValue;
+        field.classList.remove('is-ticking');
+        window.requestAnimationFrame(() => field.classList.add('is-ticking'));
+      }
+
+      function updateCountdown() {
+        const remaining = eventDate - Date.now();
+        if (remaining <= 0) {
+          Object.values(fields).forEach((field) => setValue(field, 0));
+          message.textContent = remaining > -24 * 60 * 60 * 1000
+            ? '¡Hoy celebramos mis XV!'
+            : '¡Gracias por celebrar conmigo!';
+          return;
+        }
+        const totalSeconds = Math.floor(remaining / 1000);
+        setValue(fields.days, Math.floor(totalSeconds / 86400));
+        setValue(fields.hours, Math.floor((totalSeconds % 86400) / 3600));
+        setValue(fields.minutes, Math.floor((totalSeconds % 3600) / 60));
+        setValue(fields.seconds, totalSeconds % 60);
+      }
+
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+      window.addEventListener('focus', updateCountdown);
+      window.addEventListener('pageshow', updateCountdown);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) updateCountdown();
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
