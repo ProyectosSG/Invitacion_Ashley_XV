@@ -129,18 +129,104 @@
       z-index: 5;
       right: .85rem;
       bottom: .85rem;
-      padding: .65rem .9rem;
+      display: grid;
+      place-items: center;
+      width: 3.2rem;
+      height: 3.2rem;
       color: #173b70;
-      font: 600 .85rem Arial, sans-serif;
-      background: rgba(249, 246, 237, .96);
-      border: 1px solid rgba(64, 105, 153, .72);
-      border-radius: 999px;
-      box-shadow: 0 3px 12px rgba(33, 52, 70, .16);
+      font: 1.45rem Georgia, serif;
+      background: radial-gradient(circle at 35% 25%, #fffdf6, #e8eef1 76%);
+      border: 2px solid rgba(64, 105, 153, .78);
+      border-radius: 50%;
+      box-shadow: 0 4px 14px rgba(33, 52, 70, .2), inset 0 0 0 2px rgba(255, 255, 255, .72);
       cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
     }
 
     .music-control[hidden] { display: none; }
     .music-control:focus-visible { outline: 3px solid #173b70; outline-offset: 3px; }
+    .music-control:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(33, 52, 70, .24), inset 0 0 0 2px rgba(255, 255, 255, .72); }
+    .music-control.is-playing { color: #fffaf0; background: radial-gradient(circle at 35% 25%, #6f97bd, #244d7c 78%); }
+
+    .music-choice[hidden] { display: none; }
+    .music-choice {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(25, 43, 61, .4);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    .music-choice__card {
+      position: relative;
+      width: min(100%, 410px);
+      padding: 1.65rem 1.35rem 1.35rem;
+      overflow: hidden;
+      text-align: center;
+      color: #173b70;
+      background: radial-gradient(ellipse at top, #fffdf8, #f1eadc 88%);
+      border: 1px solid rgba(64, 105, 153, .75);
+      border-radius: 18px;
+      box-shadow: 0 18px 55px rgba(16, 32, 50, .25), inset 0 0 0 4px rgba(255, 255, 255, .52);
+    }
+
+    .music-choice__ornament {
+      display: block;
+      margin: 0 0 .45rem;
+      color: #527da7;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .music-choice__title {
+      margin: 0;
+      font-size: clamp(1.5rem, 7vw, 1.9rem);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .music-choice__copy {
+      margin: .7rem auto 1.2rem;
+      max-width: 29ch;
+      color: #566779;
+      font-size: .98rem;
+      line-height: 1.45;
+    }
+
+    .music-choice__actions {
+      display: grid;
+      gap: .6rem;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .music-choice__button {
+      min-height: 2.8rem;
+      padding: .65rem .75rem;
+      color: #244d7c;
+      font: 600 .88rem Arial, sans-serif;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid rgba(64, 105, 153, .55);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .music-choice__button--yes {
+      color: #fffdf7;
+      background: linear-gradient(135deg, #5f89b2, #244d7c);
+      border-color: #244d7c;
+    }
+
+    .music-choice__button:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    .music-choice__button:focus-visible { outline: 3px solid #173b70; outline-offset: 3px; }
+    .music-choice__status { min-height: 1em; margin: .7rem 0 0; color: #765d4a; font-size: .82rem; }
+
+    @media (max-width: 380px) {
+      .music-choice__actions { grid-template-columns: 1fr; }
+    }
 
     @media (min-width: 720px) {
       body { padding: 2rem 1.25rem 3rem; }
@@ -218,30 +304,93 @@
     </section>
   </main>
 
-  <audio id="background-music" loop preload="auto" src="Amor Eterno - Rocio Durcal ( INSTRUMENTAL KARAOKE ).mp3"></audio>
-  <button class="music-control" id="music-control" type="button" aria-label="Activar música de fondo" hidden>♫ Activar música</button>
+  <audio id="background-music" loop preload="auto" src="./Amor%20Eterno%20-%20Rocio%20Durcal%20%28%20INSTRUMENTAL%20KARAOKE%20%29.mp3"></audio>
+  <button class="music-control" id="music-control" type="button" aria-label="Activar música" aria-pressed="false" title="Activar música">♫</button>
+  <div class="music-choice" id="music-choice" role="dialog" aria-modal="true" aria-labelledby="music-choice-title" hidden>
+    <section class="music-choice__card">
+      <span class="music-choice__ornament" aria-hidden="true">✦ ❧ ✦</span>
+      <h2 class="music-choice__title" id="music-choice-title">¿Te gustaría escuchar música?</h2>
+      <p class="music-choice__copy">Acompaña esta invitación con una melodía especial para celebrar los XV de Ashley.</p>
+      <div class="music-choice__actions">
+        <button class="music-choice__button music-choice__button--yes" id="music-choice-yes" type="button">Sí, poner música</button>
+        <button class="music-choice__button" id="music-choice-no" type="button">Prefiero sin música</button>
+      </div>
+      <p class="music-choice__status" id="music-choice-status" role="status" aria-live="polite"></p>
+    </section>
+  </div>
 
   <script>
     (() => {
       const music = document.getElementById('background-music');
       const musicControl = document.getElementById('music-control');
+      const musicChoice = document.getElementById('music-choice');
+      const musicChoiceYes = document.getElementById('music-choice-yes');
+      const musicChoiceNo = document.getElementById('music-choice-no');
+      const musicChoiceStatus = document.getElementById('music-choice-status');
       music.volume = 0.35;
 
-      function startMusic() {
-        try { music.currentTime = 4; } catch { /* Wait for the media metadata. */ }
-        const playback = music.play();
-        if (playback) {
-          playback.then(() => { musicControl.hidden = true; }).catch(() => {
-            musicControl.hidden = false;
-          });
-        }
+      function updateMusicControl() {
+        const playing = !music.paused && !music.ended;
+        musicControl.classList.toggle('is-playing', playing);
+        musicControl.textContent = playing ? '♪' : '♫';
+        musicControl.setAttribute('aria-label', playing ? 'Pausar música' : 'Activar música');
+        musicControl.setAttribute('aria-pressed', String(playing));
+        musicControl.title = playing ? 'Pausar música' : 'Activar música';
       }
 
       music.addEventListener('loadedmetadata', () => {
         if (music.currentTime < 4 && music.duration > 4) music.currentTime = 4;
       }, { once: true });
-      startMusic();
-      musicControl.addEventListener('click', startMusic);
+
+      function closeMusicChoice() {
+        musicChoice.hidden = true;
+        musicControl.focus();
+      }
+
+      function showMusicChoice() {
+        musicChoice.hidden = false;
+        musicChoiceYes.focus();
+      }
+
+      async function playFromFour() {
+        if (music.currentTime < 4) {
+          try { music.currentTime = 4; } catch { /* Metadata handler will seek when ready. */ }
+        }
+        await music.play();
+      }
+
+      music.addEventListener('play', updateMusicControl);
+      music.addEventListener('pause', updateMusicControl);
+      music.addEventListener('ended', updateMusicControl);
+
+      // Try automatic playback without interrupting; only ask if the browser blocks it.
+      playFromFour().catch(showMusicChoice);
+
+      musicChoiceYes.addEventListener('click', async () => {
+        musicChoiceStatus.textContent = '';
+        try {
+          await playFromFour();
+          closeMusicChoice();
+        } catch {
+          musicChoiceStatus.textContent = 'No se pudo cargar la música. Intenta de nuevo en un momento.';
+        }
+      });
+
+      musicChoiceNo.addEventListener('click', closeMusicChoice);
+
+      musicControl.addEventListener('click', async () => {
+        if (!music.paused) {
+          music.pause();
+          return;
+        }
+        try {
+          if (music.currentTime < 4) await playFromFour();
+          else await music.play();
+        } catch {
+          musicChoiceStatus.textContent = 'Toca “Sí, poner música” para intentarlo de nuevo.';
+          showMusicChoice();
+        }
+      });
 
       // Colombia uses UTC-5; the invitation time is 7:00 p. m. local time.
       const eventDate = new Date('2027-01-30T19:00:00-05:00').getTime();
